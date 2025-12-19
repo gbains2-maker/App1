@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block content %}
+  <h1 class="h3 mb-3">Convert USD to INR</h1>
+
+  <div class="card">
+    <div class="card-body">
+      <form method="post">
+        <div class="mb-3">
+          <label class="form-label">USD Amount</label>
+          <input class="form-control" name="usd_amount" type="number" step="0.01" min="0" placeholder="e.g., 100" required>
+        </div>
+
+        <div class="mb-3">
+          <label class="form-label">Exchange Rate</label>
+
+          <div class="form-check">
+            <input class="form-check-input" type="radio" name="rate_mode" id="rateDefault" value="default" checked>
+            <label class="form-check-label" for="rateDefault">
+              Use default rate ({{ default_rate }})
+            </label>
+          </div>
+
+          <div class="form-check mt-2">
+            <input class="form-check-input" type="radio" name="rate_mode" id="rateCustom" value="custom">
+            <label class="form-check-label" for="rateCustom">
+              Use custom rate
+            </label>
+          </div>
+
+          <input class="form-control mt-2" name="custom_rate" type="number" step="0.0001" min="0" placeholder="Enter custom rate (e.g., 83.25)">
+          <div class="form-text">Tip: Default rate comes from <code>data/settings.json</code>.</div>
+        </div>
+
+        <button class="btn btn-primary" type="submit">Convert</button>
+        <a class="btn btn-outline-secondary" href="{{ url_for('index') }}">Cancel</a>
+      </form>
+    </div>
+  </div>
+{% endblock %}

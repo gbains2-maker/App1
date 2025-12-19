@@ -1,0 +1,146 @@
+{% extends "base.html" %}
+{% block content %}
+
+  <!-- Hero Header -->
+  <div class="p-4 p-md-5 mb-4 rounded-4 border border-secondary bg-dark shadow-lg">
+    <div class="d-flex flex-column flex-lg-row justify-content-between align-items-lg-center gap-3">
+      <div>
+        <h1 class="display-6 fw-bold mb-2">Dashboard</h1>
+        <p class="text-muted mb-0">
+          Convert USD to INR and review your latest conversions.
+        </p>
+      </div>
+
+      <div class="d-flex gap-2">
+        <a class="btn btn-primary px-4" href="{{ url_for('convert') }}">
+          + New Conversion
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Quick Stats -->
+  <div class="row g-3 mb-4">
+    <div class="col-12 col-md-4">
+      <div class="card shadow-lg h-100 rounded-4 border border-secondary">
+        <div class="card-body">
+          <div class="text-muted small">Total Conversions</div>
+          <div class="fs-3 fw-bold">{{ total }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="card shadow-lg h-100 rounded-4 border border-secondary">
+        <div class="card-body">
+          <div class="text-muted small">Showing Per Page</div>
+          <div class="fs-3 fw-bold">{{ per_page }}</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-12 col-md-4">
+      <div class="card shadow-lg h-100 rounded-4 border border-secondary">
+        <div class="card-body">
+          <div class="text-muted small">Current Page</div>
+          <div class="fs-3 fw-bold">Page {{ page }}</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- History Table -->
+  <div class="card shadow-lg rounded-4 border border-secondary">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <span class="fw-semibold">Conversion History</span>
+      <span class="badge bg-primary">Showing {{ per_page }} at a time</span>
+    </div>
+
+    <div class="card-body">
+      {% if conversions %}
+        <div class="table-responsive">
+          <table class="table table-hover align-middle mb-0">
+            <thead>
+              <tr class="text-muted">
+                <th>Date/Time</th>
+                <th>USD</th>
+                <th>Rate</th>
+                <th>INR</th>
+                <th class="text-end"></th>
+              </tr>
+            </thead>
+            <tbody>
+              {% for c in conversions %}
+                <tr>
+                  <td class="text-nowrap">
+                    <div class="fw-semibold">{{ c.date }}</div>
+                    <div class="text-muted small">{{ c.time }}</div>
+                  </td>
+
+                  <td class="fw-semibold text-nowrap">
+                    ${{ "%.2f"|format(c.usd_amount) }}
+                  </td>
+
+                  <td class="text-nowrap">
+                    <span class="badge bg-secondary">{{ c.rate_used }}</span>
+                  </td>
+
+                  <td class="fw-semibold text-nowrap">
+                    ₹{{ "%.2f"|format(c.inr_amount) }}
+                  </td>
+
+                  <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary"
+                       href="{{ url_for('conversion_detail', conversion_id=c.id) }}">
+                      View
+                    </a>
+                  </td>
+                </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+
+        <!-- Pagination -->
+        <div class="d-flex justify-content-between align-items-center mt-4">
+          <div>
+            {% if has_prev %}
+              <a class="btn btn-outline-secondary btn-sm"
+                 href="{{ url_for('index', page=page-1) }}">
+                ← Previous
+              </a>
+            {% else %}
+              <button class="btn btn-outline-secondary btn-sm" disabled>← Previous</button>
+            {% endif %}
+          </div>
+
+          <div class="text-muted small">
+            Page <span class="fw-semibold">{{ page }}</span>
+          </div>
+
+          <div>
+            {% if has_next %}
+              <a class="btn btn-outline-secondary btn-sm"
+                 href="{{ url_for('index', page=page+1) }}">
+                Next →
+              </a>
+            {% else %}
+              <button class="btn btn-outline-secondary btn-sm" disabled>Next →</button>
+            {% endif %}
+          </div>
+        </div>
+
+      {% else %}
+        <!-- Empty State -->
+        <div class="text-center py-5">
+          <h2 class="h5 fw-bold mb-2">No conversions yet</h2>
+          <p class="text-muted mb-4">
+            Start by converting a USD amount to INR. Your history will show up here.
+          </p>
+          <a class="btn btn-primary px-4" href="{{ url_for('convert') }}">Convert Now</a>
+        </div>
+      {% endif %}
+    </div>
+  </div>
+
+{% endblock %}

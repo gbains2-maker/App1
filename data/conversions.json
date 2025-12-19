@@ -1,0 +1,67 @@
+[
+  {
+    "id": "acbc5d7d-5e40-4b9a-a458-fa83f70beeb9",
+    "usd_amount": 200000.0,
+    "rate_used": 83.0,
+    "inr_amount": 16600000.0,
+    "timestamp": "2025-12-19T14:03:37",
+    "date": "2025-12-19",
+    "time": "14:03:37"
+  },
+  {
+    "id": "0c81a49c-e60f-4417-b85f-8af009eb5ce1",
+    "usd_amount": 500.0,
+    "rate_used": 83.0,
+    "inr_amount": 41500.0,
+    "timestamp": "2025-12-19T14:03:43",
+    "date": "2025-12-19",
+    "time": "14:03:43"
+  },
+  {
+    "id": "7ddcd7bc-b7a2-4dbd-bcfc-a5614fa5f4b3",
+    "usd_amount": 3.0,
+    "rate_used": 83.0,
+    "inr_amount": 249.0,
+    "timestamp": "2025-12-19T14:03:47",
+    "date": "2025-12-19",
+    "time": "14:03:47"
+  },
+  {
+    "id": "65fe1a15-349b-49fb-8f93-719a085f9d8e",
+    "usd_amount": 25000.0,
+    "rate_used": 83.0,
+    "inr_amount": 2075000.0,
+    "timestamp": "2025-12-19T14:15:56",
+    "date": "2025-12-19",
+    "time": "14:15:56"
+  },
+  {
+    "id": "cff330c4-e47d-4319-8d01-62226a30850b",
+    "usd_amount": 2007543.0,
+    "rate_used": 2.45,
+    "inr_amount": 4918480.35,
+    "timestamp": "2025-12-19T14:16:11",
+    "date": "2025-12-19",
+    "time": "14:16:11"
+  },
+  {
+    "id": "4e49c3dd-d71f-4c66-a2c0-2da2da4a0406",
+    "direction": "INR_TO_USD",
+    "inr_amount": 20000.0,
+    "usd_amount": 240.96,
+    "rate_used": 83.0,
+    "timestamp": "2025-12-19T14:36:48",
+    "date": "2025-12-19",
+    "time": "14:36:48"
+  },
+  {
+    "id": "58204b8a-b3d5-47b5-a9fe-3425309d7957",
+    "direction": "INR_TO_USD",
+    "inr_amount": 10000000.0,
+    "usd_amount": 120481.93,
+    "rate_used": 83.0,
+    "timestamp": "2025-12-19T14:37:00",
+    "date": "2025-12-19",
+    "time": "14:37:00"
+  }
+]

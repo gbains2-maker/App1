@@ -1,0 +1,12 @@
+/* Subtle polish on top of Vapor */
+main.container { max-width: 980px; }
+
+.card { 
+  border-radius: 1rem;
+}
+
+.card.shadow-lg, .shadow-lg {
+  box-shadow: 0 1rem 2.5rem rgba(0,0,0,.35) !important;
+}
+
+.table td, .table th { vertical-align: middle; }
